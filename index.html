@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dutch Brothers · Kickz & Style</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f6f2;
+      background-image: radial-gradient(circle at 10% 20%, rgba(220, 20, 20, 0.02) 0%, transparent 50%);
+      color: #1e1e1e;
+      padding: 0 20px 40px;
+    }
+
+    /* ---------- PRICE DISCLAIMER BANNER ---------- */
+    .price-disclaimer {
+      max-width: 1280px;
+      margin: 10px auto 14px;
+      background: #fff8f8;
+      border: 1px solid #c8102e;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: #6b1a1a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-disclaimer i {
+      color: #c8102e;
+      font-size: 1rem;
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    .header {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #0a0a0a 0%, #1a1a1a 100%);
+      padding: 18px 28px;
+      border-radius: 0 0 40px 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-shadow: 0 2px 4px rgba(200, 16, 46, 0.3);
+    }
+
+    .logo i {
+      background: #c8102e;
+      color: white;
+      padding: 10px 12px;
+      border-radius: 60px;
+      font-size: 1.6rem;
+      box-shadow: 0 0 0 2px #c8102e, 0 0 0 4px rgba(200, 16, 46, 0.2);
+    }
+
+    .logo span {
+      color: #c8102e;
+      background: #ffffff;
+      padding: 0 12px;
+      border-radius: 40px;
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-left: 4px;
+    }
+
+    .brand-tag {
+      background: #1e1e1e;
+      border: 1px solid #c8102e;
+      padding: 6px 20px;
+      border-radius: 60px;
+      color: #f0f0f0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .brand-tag:hover {
+      background: #c8102e;
+      border-color: #c8102e;
+    }
+
+    .brand-tag i {
+      color: #25D366;
+      font-size: 1.2rem;
+    }
+
+    .cart-icon {
+      font-size: 1.5rem;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      padding: 10px 16px;
+      border-radius: 60px;
+      border: 1px solid #c8102e;
+      transition: 0.2s;
+      box-shadow: 0 0 10px rgba(200, 16, 46, 0.1);
+    }
+
+    .cart-icon:hover {
+      background: #c8102e;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* ---------- HERO SLIDESHOW ---------- */
+    .slideshow-container {
+      max-width: 1280px;
+      margin: 22px auto 28px;
+      position: relative;
+      border-radius: 60px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .slide {
+      display: none;
+      background: linear-gradient(145deg, #0d0d0d, #1c1c1c);
+      padding: 40px 50px;
+      min-height: 200px;
+      border-left: 6px solid #c8102e;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .slide-text h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-text h2 i {
+      color: #c8102e;
+      margin-right: 10px;
+    }
+
+    .slide-text h2 span {
+      background: linear-gradient(135deg, #c8102e, #ff4d4d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slide-text p {
+      color: #b0b0b0;
+      font-size: 1.1rem;
+      max-width: 420px;
+      margin-top: 6px;
+      font-weight: 300;
+    }
+
+    .slide-img {
+      font-size: 4rem;
+      color: #c8102e;
+      background: rgba(200, 16, 46, 0.1);
+      padding: 20px 30px;
+      border-radius: 40px;
+      border: 2px solid #c8102e;
+    }
+
+    .slide-dots {
+      text-align: center;
+      padding: 12px 0;
+      background: #0a0a0a;
+    }
+
+    .dot {
+      height: 14px;
+      width: 14px;
+      margin: 0 6px;
+      background-color: #3a3a3a;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+      cursor: pointer;
+      border: 1px solid #c8102e;
+    }
+
+    .dot.active {
+      background-color: #c8102e;
+      transform: scale(1.2);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.4rem;
+      border: 2px solid #c8102e;
+      transition: 0.2s;
+      z-index: 10;
+    }
+
+    .prev:hover, .next:hover {
+      background: #c8102e;
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .next {
+      right: 20px;
+    }
+
+    /* ---------- BRAND FILTER ---------- */
+    .brand-filter {
+      max-width: 1280px;
+      margin: 20px auto 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      background: #0a0a0a;
+      padding: 14px 28px;
+      border-radius: 80px;
+      border: 1px solid #c8102e;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .brand-filter span {
+      font-weight: 600;
+      color: #e0e0e0;
+      margin-right: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-filter span i {
+      color: #c8102e;
+      margin-right: 8px;
+    }
+
+    .brand-chip {
+      background: #1e1e1e;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #d0d0d0;
+      transition: 0.2s;
+      cursor: pointer;
+      border: 1px solid #2a2a2a;
+    }
+
+    .brand-chip:hover {
+      background: #c8102e;
+      color: white;
+      border-color: #c8102e;
+    }
+
+    .brand-chip.active {
+      background: #c8102e;
+      color: #ffffff;
+      border-color: #c8102e;
+      box-shadow: 0 0 15px rgba(200, 16, 46, 0.3);
+    }
+
+    .brand-chip i {
+      margin-right: 8px;
+    }
+
+    /* ---------- PRODUCT GRID ---------- */
+    .product-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 30px 24px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(200, 16, 46, 0.08);
+      background: #fcfcfc;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px -8px rgba(200, 16, 46, 0.15);
+      border-color: #c8102e;
+      background: #ffffff;
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #f0f0f0;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      margin-bottom: 16px;
+      transition: 0.2s;
+      overflow: hidden;
+      background: #eaeaea;
+      position: relative;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+      transition: 0.3s;
+      background: #f5f5f5;
+      display: block;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.02);
+    }
+
+    /* Picture Not Available overlay */
+    .no-picture {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      border: 1px solid rgba(200, 16, 46, 0.15);
+    }
+
+    .no-picture .icon {
+      font-size: 2rem;
+      color: #c8102e;
+      margin-bottom: 8px;
+    }
+
+    .no-picture .text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8a1a1a;
+      letter-spacing: 0.2px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-brand {
+      display: inline-block;
+      background: #c8102e;
+      color: white;
+      padding: 2px 16px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+      color: #0a0a0a;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #c8102e;
+      margin: 10px 0 16px;
+    }
+
+    .product-price small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #6b6b6b;
+      margin-left: 10px;
+      text-decoration: line-through;
+    }
+
+    .btn-order {
+      background: #0a0a0a;
+      border: 2px solid #c8102e;
+      color: white;
+      padding: 14px 0;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: 0.2s;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .btn-order i {
+      font-size: 1.3rem;
+      color: #25D366;
+      transition: 0.2s;
+    }
+
+    .btn-order:hover {
+      background: #c8102e;
+      border-color: #c8102e;
+      transform: scale(0.97);
+      box-shadow: 0 8px 20px rgba(200, 16, 46, 0.25);
+    }
+
+    .btn-order:hover i {
+      color: white;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      max-width: 1280px;
+      margin: 50px auto 10px;
+      padding-top: 24px;
+      border-top: 2px solid #c8102e;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #2b2b2b;
+      font-weight: 500;
+    }
+
+    .footer a {
+      color: #c8102e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer i {
+      margin-right: 8px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 20px;
+      }
+      .brand-filter {
+        border-radius: 40px;
+        padding: 14px 18px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .brand-chip {
+        white-space: nowrap;
+        padding: 6px 18px;
+      }
+      .slide {
+        padding: 30px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+      .slide-text h2 {
+        font-size: 1.8rem;
+      }
+      .prev, .next {
+        padding: 8px 12px;
+        font-size: 1rem;
+      }
+      .price-disclaimer {
+        font-size: 0.75rem;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .product-card {
+        padding: 12px 12px 16px;
+      }
+      .no-picture .text {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRICE DISCLAIMER -->
+<div class="price-disclaimer">
+  <i class="fas fa-info-circle"></i>
+  <span>
+    Prices shown are indicative and may change without notice. Please confirm the final price via WhatsApp before paying.
+  </span>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-crown"></i> Dutch <span>Brothers</span> 
+    <span style="font-size: 1.2rem; background: transparent; color: #c8102e; padding:0; margin-left: 4px;">Kickz & Style</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+    <span class="brand-tag" id="whatsappBadge">
+      <i class="fab fa-whatsapp"></i> 0598368244
+    </span>
+    <span class="cart-icon"><i class="fas fa-store-alt"></i></span>
+  </div>
+</header>
+
+<!-- SLIDESHOW -->
+<div class="slideshow-container">
+  <div class="slide active">
+    <div class="slide-text">
+      <h2><i class="fas fa-fire"></i> <span>Red</span> &amp; Black <br>Kickz</h2>
+      <p>Nike · Adidas · New Balance · Puma · Order via WhatsApp — fast &amp; easy.</p>
+    </div>
+    <div class="slide-img"><i class="fas fa-shoe-prints"></i></div>
+  </div>
+  <div class="slide">
+    <div class="slide-text">
+      <h2><i class="fas fa-bolt"></i> <span>New</span> Arrivals</h2>
+      <p>Fresh styles from your favorite brands. Grab them before they're gone!</p>
+    </div>
+    <div class="slide-img"><i class="fas fa-running"></i></div>
+  </div>
+  <div class="slide">
+    <div class="slide-text">
+      <h2><i class="fas fa-crown"></i> <span>Premium</span> Collection</h2>
+      <p>Exclusive kicks for the true sneakerhead. Limited stock available.</p>
+    </div>
+    <div class="slide-img"><i class="fas fa-star"></i></div>
+  </div>
+
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+  <button class="next" onclick="changeSlide(1)">❯</button>
+
+  <div class="slide-dots">
+    <span class="dot active" onclick="currentSlide(0)"></span>
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+  </div>
+</div>
+
+<!-- BRAND FILTER -->
+<div class="brand-filter">
+  <span><i class="fas fa-tag"></i> Brands</span>
+  <span class="brand-chip active" data-filter="all"><i class="fas fa-check-circle"></i> All</span>
+  <span class="brand-chip" data-filter="Nike"><i class="fas fa-circle" style="color: #c8102e;"></i> Nike</span>
+  <span class="brand-chip" data-filter="Adidas"><i class="fas fa-circle" style="color: #1a1a2e;"></i> Adidas</span>
+  <span class="brand-chip" data-filter="New Balance"><i class="fas fa-circle" style="color: #2d6a4f;"></i> New Balance</span>
+  <span class="brand-chip" data-filter="Puma"><i class="fas fa-circle" style="color: #b9770e;"></i> Puma</span>
+  <span class="brand-chip" data-filter="Reebok"><i class="fas fa-circle" style="color: #4a7c59;"></i> Reebok</span>
+  <span class="brand-chip" data-filter="Vans"><i class="fas fa-circle" style="color: #6a4c9c;"></i> Vans</span>
+  <span class="brand-chip" data-filter="Timberland"><i class="fas fa-circle" style="color: #8b6b4a;"></i> Timberland</span>
+  <span class="brand-chip" data-filter="Dr. Martens"><i class="fas fa-circle" style="color: #5a3a2a;"></i> Dr. Martens</span>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid" id="productGrid"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span><i class="fas fa-crown" style="color:#c8102e;"></i> Dutch Brothers · Kickz & Style</span>
+  <span><i class="fab fa-whatsapp" style="color:#25D366;"></i> <a href="#" id="footerWhatsapp">0598368244</a></span>
+</div>
+
+<script>
+  (function() {
+    const PHONE = '0598368244';
+
+    function getInternationalPhone() {
+      const clean = PHONE.replace(/\D/g, '');
+      return clean.startsWith('0') ? clean.slice(1) : clean;
+    }
+
+    const formatGHS = (num) => `GH₵ ${num.toFixed(2)}`;
+
+    function getWhatsAppLink(productName, productBrand, price) {
+      const intl = getInternationalPhone();
+      const message = `Hello Dutch Brothers! I'd like to order: ${productName} (${productBrand}) — ${formatGHS(price)}.`;
+      return `https://wa.me/233${intl}?text=${encodeURIComponent(message)}`;
+    }
+
+    function openWhatsApp(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // PRODUCTS with cheaper prices and image URLs
+    const products = [
+      // NIKE
+      {
+        id: 1,
+        name: 'Air Max Pulse',
+        brand: 'Nike',
+        price: 299.00,
+        oldPrice: 450.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/HK_goods_Nike_Air_Max_95_SE_sneakers_September_2022_Px3.jpg'
+      },
+      {
+        id: 4,
+        name: 'Dunk Low Retro',
+        brand: 'Nike',
+        price: 259.00,
+        oldPrice: 380.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panda_Nike_Dunk.jpg'
+      },
+      {
+        id: 7,
+        name: 'Air Force 1 \'07',
+        brand: 'Nike',
+        price: 239.00,
+        oldPrice: 350.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nike_AF1.JPG'
+      },
+      {
+        id: 11,
+        name: 'Air Zoom Pegasus 40',
+        brand: 'Nike',
+        price: 269.00,
+        oldPrice: 390.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/HK_clothing_NIKE_brand_Vaporfly_Next_sneakers_white_n_silver_shoes_October_2022_Px3_01.jpg'
+      },
+      {
+        id: 13,
+        name: 'Air Jordan 1 Mid',
+        brand: 'Nike',
+        price: 289.00,
+        oldPrice: 420.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Air_Jordan_1_Banned.jpg'
+      },
+      {
+        id: 22,
+        name: 'Air Max 90',
+        brand: 'Nike',
+        price: 269.00,
+        oldPrice: 390.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Air_max_90.JPG'
+      },
+
+      // ADIDAS
+      {
+        id: 2,
+        name: 'Ultraboost Light',
+        brand: 'Adidas',
+        price: 279.00,
+        oldPrice: 410.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_Ultra_Boost_4_running_shoes.jpeg'
+      },
+      {
+        id: 5,
+        name: 'Forum 84 Low',
+        brand: 'Adidas',
+        price: 219.00,
+        oldPrice: 320.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_Forum_High_%26_Low.jpg'
+      },
+      {
+        id: 8,
+        name: 'NMD_R1',
+        brand: 'Adidas',
+        price: 249.00,
+        oldPrice: 360.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_NMD_R1.jpg'
+      },
+      {
+        id: 12,
+        name: 'Stan Smith',
+        brand: 'Adidas',
+        price: 199.00,
+        oldPrice: 290.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stan_Smith_white_and_green.png'
+      },
+      {
+        id: 14,
+        name: 'Yeezy Boost 350',
+        brand: 'Adidas',
+        price: 399.00,
+        oldPrice: 590.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/2023_Adidas_Yeezy_Boost_350_V2_Onyx_%283%29.jpg'
+      },
+      {
+        id: 26,
+        name: 'Samba OG',
+        brand: 'Adidas',
+        price: 189.00,
+        oldPrice: 270.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_Samba_OG.jpg'
+      },
+      {
+        id: 27,
+        name: 'Adilette 22 Slides',
+        brand: 'Adidas',
+        price: 129.00,
+        oldPrice: 190.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_Purple_Original_Adilette_22_Slide.jpg'
+      },
+      {
+        id: 28,
+        name: 'Yeezy Slide',
+        brand: 'Adidas',
+        price: 249.00,
+        oldPrice: 360.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/2023_Klapki_Adidas_Yeezy_Slide_%281%29.jpg'
+      },
+
+      // NEW BALANCE
+      {
+        id: 3,
+        name: '990v6 Made in USA',
+        brand: 'New Balance',
+        price: 349.00,
+        oldPrice: 520.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_750v1.jpg'
+      },
+      {
+        id: 6,
+        name: '574 Core',
+        brand: 'New Balance',
+        price: 179.00,
+        oldPrice: 260.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_574_Classic._(17079561049).jpg'
+      },
+      {
+        id: 9,
+        name: 'Fresh Foam X 880',
+        brand: 'New Balance',
+        price: 239.00,
+        oldPrice: 350.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_750v1.jpg'
+      },
+      {
+        id: 15,
+        name: '992 Grey',
+        brand: 'New Balance',
+        price: 329.00,
+        oldPrice: 490.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_750v1.jpg'
+      },
+      {
+        id: 25,
+        name: '327',
+        brand: 'New Balance',
+        price: 199.00,
+        oldPrice: 290.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_574_Classic._(17079561049).jpg'
+      },
+
+      // PUMA
+      {
+        id: 10,
+        name: 'RS-X',
+        brand: 'Puma',
+        price: 219.00,
+        oldPrice: 320.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puma_shoes.jpg'
+      },
+      {
+        id: 23,
+        name: 'Suede Classic',
+        brand: 'Puma',
+        price: 169.00,
+        oldPrice: 250.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puma_suede_red.jpg'
+      },
+      {
+        id: 24,
+        name: 'Clyde',
+        brand: 'Puma',
+        price: 189.00,
+        oldPrice: 280.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puma_Clyde.jpg'
+      },
+      {
+        id: 29,
+        name: 'Slides',
+        brand: 'Puma',
+        price: 99.00,
+        oldPrice: 150.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pairs_of_Mint_Puma_Slides.jpg'
+      },
+
+      // REEBOK
+      {
+        id: 16,
+        name: 'Classic Leather',
+        brand: 'Reebok',
+        price: 179.00,
+        oldPrice: 260.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Classics_Freestyle_%26_ClassicLeather_ReebokClassics.jpg'
+      },
+      {
+        id: 20,
+        name: 'Club C 85',
+        brand: 'Reebok',
+        price: 169.00,
+        oldPrice: 250.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Classics_Freestyle_%26_ClassicLeather_ReebokClassics.jpg'
+      },
+
+      // VANS
+      {
+        id: 17,
+        name: 'Old Skool',
+        brand: 'Vans',
+        price: 149.00,
+        oldPrice: 220.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vans_classic.jpg'
+      },
+      {
+        id: 19,
+        name: 'Sk8-Hi',
+        brand: 'Vans',
+        price: 159.00,
+        oldPrice: 230.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vans_shoes.JPG'
+      },
+
+      // TIMBERLAND
+      {
+        id: 18,
+        name: 'Timberland 6-inch',
+        brand: 'Timberland',
+        price: 299.00,
+        oldPrice: 440.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timberland_6_inch_boots.jpg'
+      },
+
+      // DR. MARTENS
+      {
+        id: 21,
+        name: 'Dr. Martens 1460',
+        brand: 'Dr. Martens',
+        price: 319.00,
+        oldPrice: 470.00,
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dr._Martens_1460_03.jpg'
+      }
+    ];
+
+    const grid = document.getElementById('productGrid');
+    let currentFilter = 'all';
+
+    function renderProducts(filter = 'all') {
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? products : products.filter(p => p.brand === filter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #6b6b6b; font-size: 1.2rem;">
+          <i class="fas fa-search" style="font-size: 3rem; color: #c8102e;"></i><br>
+          No products found for this brand.
+        </div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        const imgDiv = document.createElement('div');
+        imgDiv.className = 'product-img';
+
+        const img = document.createElement('img');
+        img.src = p.img;
+        img.alt = p.name;
+        img.loading = 'lazy';
+
+        // Create "Picture Not Available" overlay
+        const noPic = document.createElement('div');
+        noPic.className = 'no-picture';
+        noPic.style.display = 'none'; // hidden by default
+        noPic.innerHTML = `
+          <div class="icon"><i class="fas fa-image"></i></div>
+          <div class="text">Picture Not Available</div>
+        `;
+
+        img.onerror = function() {
+          // Hide image, show "Picture Not Available"
+          img.style.display = 'none';
+          noPic.style.display = 'flex';
+        };
+
+        imgDiv.appendChild(img);
+        imgDiv.appendChild(noPic);
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'product-info';
+
+        const brandSpan = document.createElement('span');
+        brandSpan.className = 'product-brand';
+        brandSpan.textContent = p.brand;
+
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'product-name';
+        nameDiv.textContent = p.name;
+
+        const priceDiv = document.createElement('div');
+        priceDiv.className = 'product-price';
+        priceDiv.innerHTML = `${formatGHS(p.price)} <small>${formatGHS(p.oldPrice)}</small>`;
+
+        const orderBtn = document.createElement('button');
+        orderBtn.className = 'btn-order';
+        orderBtn.innerHTML = `<i class="fab fa-whatsapp"></i> Order via WhatsApp`;
+
+        orderBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = getWhatsAppLink(p.name, p.brand, p.price);
+          openWhatsApp(url);
+        });
+
+        infoDiv.appendChild(brandSpan);
+        infoDiv.appendChild(nameDiv);
+        infoDiv.appendChild(priceDiv);
+        card.appendChild(imgDiv);
+        card.appendChild(infoDiv);
+        card.appendChild(orderBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    renderProducts('all');
+
+    const chips = document.querySelectorAll('.brand-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        chips.forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter || 'all';
+        currentFilter = filter;
+        renderProducts(filter);
+      });
+    });
+
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+        dots[i].classList.toggle('active', i === index);
+      });
+    }
+
+    window.changeSlide = function(direction) {
+      slideIndex = (slideIndex + direction + slides.length) % slides.length;
+      showSlide(slideIndex);
+    };
+
+    window.currentSlide = function(index) {
+      slideIndex = index;
+      showSlide(index);
+    };
+
+    setInterval(() => {
+      slideIndex = (slideIndex + 1) % slides.length;
+      showSlide(slideIndex);
+    }, 5000);
+
+    const whatsappBadge = document.getElementById('whatsappBadge');
+    if (whatsappBadge) {
+      whatsappBadge.addEventListener('click', function() {
+        const intl = getInternationalPhone();
+        const url = `https://wa.me/233${intl}`;
+        openWhatsApp(url);
+      });
+    }
+
+    const footerWhatsapp = document.getElementById('footerWhatsapp');
+    if (footerWhatsapp) {
+      const intl = getInternationalPhone();
+      footerWhatsapp.href = `https://wa.me/233${intl}`;
+      footerWhatsapp.target = '_blank';
+      footerWhatsapp.rel = 'noopener noreferrer';
+    }
+
+  })();
+</script>
+</body>
+</html>
